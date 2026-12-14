@@ -394,7 +394,7 @@ if __name__ == "__main__":
 
     logger.info(f"测试获取根地址：{PROJECT_ROOT}")
 
-    test_pdf_path = PROJECT_ROOT / "doc" / "豹5闪充版-用户手册.pdf"
+    test_pdf_path = PROJECT_ROOT / "doc" / "万用表RS-12的使用.pdf"
 
     # 构造测试状态
     test_state = create_default_state(
