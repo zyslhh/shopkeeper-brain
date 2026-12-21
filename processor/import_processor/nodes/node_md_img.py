@@ -218,6 +218,8 @@ def node_md_img(state: ImportGraphState) -> ImportGraphState:
     #5.更新md_content内容
     new_md_content = step_update_md_content(md_content, summary_image_dict, images_urls_dict)
 
+    state["md_content"] = new_md_content
+
     #6.把更新后的md_content存储为new_{md_name}.md文件
     new_md_path = step_update_save_new_md(md_path_obj, new_md_content)
 
