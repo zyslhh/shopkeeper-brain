@@ -33,6 +33,7 @@ def get_data(state):
         json_file_path = md_path_obj.with_name(f"{md_path_obj.stem}.json")
         json_content = json_file_path.read_text(encoding="utf-8")
         chunks = json.loads(json_content)
+        state["chunks"] = chunks
 
     file_title = state.get("file_title")
     if not file_title:
@@ -179,27 +180,27 @@ def test_node_item_name_recognition():
     logger.info("=== 开始执行商品名称识别节点本地测试 ===")
     mock_state = ImportGraphState({
         "task_id": "test_task_123456",  # 测试任务ID
-        "file_title": "华为Mate60 Pro手机使用说明书",  # 模拟文件标题
-        "file_name": "华为Mate60Pro说明书.pdf",  # 模拟原始文件名（兜底用）
-        # "md_path":r"D:\dev\workspace\shopkeeper-brain-demo\output\hak180产品安全手册\hak180产品安全手册_new.md",
+        "file_title": "万用表RS-12的使用",  # 模拟文件标题
+        # "file_name": "华为Mate60Pro说明书.pdf",  # 模拟原始文件名（兜底用）
+        "md_path":r"D:\dev\workspace\shopkeeper-brain\output\万用表RS-12的使用\new_万用表RS-12的使用.md",
         # 模拟文本切片列表（上游切片节点产出，含title/content字段）
-        "chunks": [
-            {
-                "title": "产品简介",
-                "parent_title":"产品简介",
-                "content": "华为Mate60 Pro是华为公司2023年发布的旗舰智能手机，搭载麒麟9000S芯片，支持卫星通话功能，屏幕尺寸6.82英寸，分辨率2700×1224。"
-            },
-            {
-                "title": "拍照功能",
-                "parent_title": "拍照功能",
-                "content": "华为Mate60 Pro后置5000万像素超光变摄像头+1200万像素超广角摄像头+4800万像素长焦摄像头，支持5倍光学变焦，100倍数字变焦。"
-            },
-            {
-                "title": "电池参数",
-                "parent_title": "电池参数",
-                "content": "电池容量5000mAh，支持88W有线超级快充，50W无线超级快充，反向无线充电功能。"
-            }
-        ]
+        # "chunks": [
+        #     {
+        #         "title": "产品简介",
+        #         "parent_title":"产品简介",
+        #         "content": "华为Mate60 Pro是华为公司2023年发布的旗舰智能手机，搭载麒麟9000S芯片，支持卫星通话功能，屏幕尺寸6.82英寸，分辨率2700×1224。"
+        #     },
+        #     {
+        #         "title": "拍照功能",
+        #         "parent_title": "拍照功能",
+        #         "content": "华为Mate60 Pro后置5000万像素超光变摄像头+1200万像素超广角摄像头+4800万像素长焦摄像头，支持5倍光学变焦，100倍数字变焦。"
+        #     },
+        #     {
+        #         "title": "电池参数",
+        #         "parent_title": "电池参数",
+        #         "content": "电池容量5000mAh，支持88W有线超级快充，50W无线超级快充，反向无线充电功能。"
+        #     }
+        # ]
     })
 
     # 2. 调用商品名称识别核心节点
